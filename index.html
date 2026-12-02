@@ -1,1 +1,2625 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ใบสำคัญจ่ายเงิน (PAYMENT VOUCHER) - วิทยาลัยอาชีวศึกษาดุสิตพณิชยการ นนทบุรี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- SweetAlert2 Modern Alert Library -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --surface: #ffffff;
+      --border: #d0d5dd;
+      --ink: #101828;
+      --muted: #475467;
+      --brand: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-ink: #ffffff;
+      --sheet-green: #0f766e;
+      --sheet-green-hover: #115e59;
+      --focus-ring: #2563eb;
+      --paper-ink: #111111;
+      --paper-line: #222222;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+      --shadow-paper: 0 10px 30px rgba(16, 24, 40, 0.12), 0 2px 6px rgba(16, 24, 40, 0.06);
+      --font-ui: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-paper: 'Sarabun', "TH Sarabun New", "Cordia New", serif;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top App Action Bar (Hidden in Print) */
+    .app-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toolbar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .toolbar-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-sheets {
+      background: var(--sheet-green);
+      color: #ffffff;
+    }
+
+    .btn-sheets:hover {
+      background: var(--sheet-green-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f9fafb;
+      border-color: #98a2b3;
+    }
+
+    .btn-slate {
+      background: #334155;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    .btn-slate:hover {
+      background: #1e293b;
+    }
+
+    .btn-blue {
+      background: #0086f6;
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: #026ecc;
+    }
+
+    .btn-purple {
+      background: #6366f1;
+      color: #ffffff;
+    }
+
+    .btn-purple:hover {
+      background: #4f46e5;
+    }
+
+    .btn-green {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background: #047857;
+    }
+
+    .indicator-green {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      margin-right: 2px;
+    }
+
+    .btn-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .btn-disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .badge-admin {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 2px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Status Bar */
+    .status-banner {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .status-banner.show {
+      display: flex;
+    }
+
+    .status-banner.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .status-banner.success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .status-banner.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .status-close {
+      background: none;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      color: inherit;
+      padding: 2px 6px;
+    }
+
+    /* Workspace Container */
+    .workspace {
+      padding: 20px 12px 48px;
+      overflow-x: auto;
+    }
+
+    /* Authentic Paper Voucher Container (A4 Portrait Proportions) */
+    .voucher-sheet {
+      width: 210mm;
+      min-height: 285mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: var(--paper-ink);
+      font-family: var(--font-paper);
+      padding: 14mm 16mm 14mm 16mm;
+      box-shadow: var(--shadow-paper);
+      border: 1px solid #d8dce3;
+      position: relative;
+    }
+
+    /* Editable Input Reset on Paper */
+    .paper-input {
+      font-family: var(--font-paper);
+      font-size: 15px;
+      color: var(--paper-ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted var(--paper-line);
+      padding: 1px 4px 0;
+      width: 100%;
+      line-height: 1.35;
+      outline: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .paper-input:hover {
+      background-color: rgba(37, 99, 235, 0.04);
+    }
+
+    .paper-input:focus {
+      background-color: rgba(37, 99, 235, 0.08);
+      border-bottom: 1px solid var(--brand);
+    }
+
+    /* Top Right Voucher No. */
+    .voucher-top-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 2px;
+    }
+
+    .voucher-no-block {
+      width: 210px;
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+
+    .voucher-no-line {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .voucher-no-label-th {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .voucher-no-label-en {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Main Title Header */
+    .voucher-header {
+      position: relative;
+      min-height: 85px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-logo-container {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-text-container {
+      text-align: center;
+    }
+
+    .org-name {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin: 0 0 2px;
+      line-height: 1.25;
+    }
+
+    .doc-title-th {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .doc-title-en {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 1px 0 0;
+      line-height: 1.2;
+      letter-spacing: 0.3px;
+    }
+
+    /* Two-column Metadata Rows */
+    .meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 57% 43%;
+      align-items: start;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-line-top {
+      display: flex;
+      align-items: baseline;
+      width: 100%;
+    }
+
+    .meta-label-th {
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .meta-label-en {
+      font-size: 12.5px;
+      color: var(--paper-ink);
+      line-height: 1.15;
+      margin-top: 1px;
+    }
+
+    /* Payment Method & Bank Box Section */
+    .method-bank-row {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      align-items: start;
+      margin-bottom: 8px;
+      margin-top: 4px;
+    }
+
+    .method-left {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      align-items: start;
+      padding-top: 2px;
+    }
+
+    .section-dual-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-dual-label .th {
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .section-dual-label .en {
+      font-size: 12.5px;
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Authentic Circle Radio matching the paper form */
+    .voucher-radio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.35;
+    }
+
+    .voucher-radio-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border: 1.6px solid var(--paper-ink);
+      border-radius: 50%;
+      margin: 0;
+      display: inline-grid;
+      place-content: center;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .voucher-radio-input::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.1s ease-in-out;
+      background-color: var(--paper-ink);
+    }
+
+    .voucher-radio-input:checked::before {
+      transform: scale(1);
+    }
+
+    .voucher-radio-input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    /* Bank Account Box on Right */
+    .bank-box {
+      border: 1px solid var(--paper-line);
+      padding: 6px 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bank-row {
+      display: flex;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .bank-label {
+      white-space: nowrap;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Payment Condition Row */
+    .condition-row {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    /* Main Voucher Items Table */
+    .voucher-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.2px solid var(--paper-line);
+      margin-bottom: 10px;
+      table-layout: fixed;
+    }
+
+    .voucher-table th,
+    .voucher-table td {
+      border: 1px solid var(--paper-line);
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    .voucher-table thead th {
+      padding: 4px 6px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .th-main {
+      display: block;
+      font-size: 14.5px;
+    }
+
+    .th-sub {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .col-item {
+      width: 11%;
+    }
+
+    .col-tx {
+      width: 63%;
+    }
+
+    .col-baht {
+      width: 19%;
+    }
+
+    .col-satang {
+      width: 7%;
+    }
+
+    .voucher-table tbody tr {
+      height: 31px;
+    }
+
+    .cell-input {
+      width: 100%;
+      height: 30px;
+      border: none;
+      background: transparent;
+      font-family: var(--font-paper);
+      font-size: 15px;
+      color: var(--paper-ink);
+      padding: 2px 8px;
+      outline: none;
+    }
+
+    .cell-input:hover {
+      background-color: rgba(37, 99, 235, 0.04);
+    }
+
+    .cell-input:focus {
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .cell-center {
+      text-align: center;
+    }
+
+    .cell-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Table Total Row */
+    .total-row {
+      height: 34px;
+    }
+
+    .total-label-cell {
+      padding: 2px 8px !important;
+    }
+
+    .total-label-inner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .total-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .total-words-wrap {
+      display: flex;
+      align-items: baseline;
+      flex: 1;
+      max-width: 82%;
+      font-size: 14.5px;
+    }
+
+    .total-words-bracket {
+      font-weight: 600;
+      padding: 0 3px;
+    }
+
+    .total-words-input {
+      border: none;
+      background: transparent;
+      font-family: var(--font-paper);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper-ink);
+      text-align: center;
+      width: 100%;
+      outline: none;
+      padding: 1px 4px;
+    }
+
+    .total-words-input:focus {
+      background-color: rgba(37, 99, 235, 0.08);
+    }
+
+    .total-amount-cell {
+      padding: 2px 8px !important;
+      text-align: right;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-satang-cell {
+      padding: 2px 6px !important;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Explanation 3 Dotted Lines */
+    .explanation-block {
+      margin-top: 6px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .explanation-line-1 {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .explanation-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Signature Table (5 Columns) */
+    .signature-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.2px solid var(--paper-line);
+      table-layout: fixed;
+    }
+
+    .signature-table th,
+    .signature-table td {
+      border: 1px solid var(--paper-line);
+      text-align: center;
+    }
+
+    .signature-table th {
+      padding: 5px 4px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .sig-body-cell {
+      height: 76px;
+      vertical-align: bottom;
+      padding: 6px 4px 6px;
+    }
+
+    .sig-cell-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .sig-name-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-paper);
+      font-size: 14.5px;
+      text-align: center;
+      color: var(--paper-ink);
+      outline: none;
+      padding: 4px 2px;
+      margin-top: 6px;
+    }
+
+    .sig-name-input:focus {
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .sig-date-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      gap: 2px;
+      position: relative;
+      padding-right: 18px; /* Space for the calendar picker icon */
+    }
+
+    .sig-date-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px dotted var(--paper-line);
+      background: transparent;
+      font-family: var(--font-paper);
+      font-size: 13.5px;
+      text-align: center;
+      color: var(--paper-ink);
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .sig-date-input:focus {
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .sig-date-picker-container {
+      position: absolute;
+      right: 1px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sig-date-picker-icon {
+      width: 13px;
+      height: 13px;
+      fill: var(--muted);
+      opacity: 0.55;
+      transition: opacity 0.15s ease, fill 0.15s ease;
+    }
+
+    .sig-date-picker-container:hover .sig-date-picker-icon {
+      opacity: 1;
+      fill: var(--brand);
+    }
+
+    .sig-date-picker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Modal Dialog for Google Sheets Integration */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 25px -5px rgba(16, 24, 40, 0.15);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ui-input {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      outline: none;
+    }
+
+    .ui-input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 0;
+      max-height: 220px;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f9fafb;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* Exact Print Stylesheet */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-toolbar,
+      .status-banner,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+
+      .voucher-sheet {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 2mm 2mm !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+
+      .paper-input,
+      .cell-input,
+      .total-words-input,
+      .sig-name-input,
+      .sig-date-input {
+        background: transparent !important;
+      }
+
+      .paper-input::placeholder,
+      .cell-input::placeholder,
+      .total-words-input::placeholder,
+      .sig-name-input::placeholder,
+      .sig-date-input::placeholder {
+        color: transparent !important;
+      }
+
+      .voucher-radio-input {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Top Application Toolbar (Hidden when printing) -->
+  <header class="app-toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand" style="display: flex; align-items: center; gap: 12px;">
+        <div style="display: flex; flex-direction: column;">
+          <h1 class="toolbar-title">ระบบใบสำคัญจ่ายเงินออนไลน์ (Payment Voucher)</h1>
+          <p class="toolbar-subtitle">วิทยาลัยอาชีวศึกษาดุสิตพณิชยการ นนทบุรี</p>
+        </div>
+        <span id="adminBadge" class="badge-admin" style="display: none; background: #fff5f5; border: 1px solid #fecaca; color: #b91c1c;">
+          <span class="indicator-green" style="background-color: #ef4444; width: 6px; height: 6px;"></span>
+          แอดมิน
+        </span>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-slate" id="btnAdminToggle" title="เข้าสู่ระบบผู้ดูแลระบบ (แอดมิน)">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8.9 6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H8.9V6zM18 20H6V10h12v10z"/>
+          </svg>
+          <span id="adminBtnText">เข้าสู่ระบบแอดมิน</span>
+        </button>
+        <button type="button" class="btn btn-slate" id="btnConfigLogo" title="ตั้งค่าโลโก้เอกสาร">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+          </svg>
+          โลโก้
+        </button>
+        <button type="button" class="btn btn-slate" id="btnClearForm" title="ล้างข้อมูลทั้งหมดในฟอร์มเพื่อกรอกใหม่">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 9h-3v3h-2v-3H8V9h3V6h2v3h3v2z"/>
+          </svg>
+          ล้างฟอร์มใหม่
+        </button>
+        <button type="button" class="btn btn-slate" id="btnConfigSheet" title="ตั้งค่าการเชื่อมต่อ Google Sheet">
+          <span class="indicator-green"></span>
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 2h7v4h-7V5zm-7 0h5v4H5V5zm0 14v-8h5v8H5zm14 0h-7v-8h7v8z"/>
+          </svg>
+          ตั้งค่า Google Sheet
+        </button>
+        <button type="button" class="btn btn-blue" id="btnSaveSheet" title="บันทึกข้อมูลใบสำคัญจ่ายลง Google Sheet">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+          </svg>
+          บันทึกข้อมูลลง Sheet
+        </button>
+        <button type="button" class="btn btn-purple" id="btnHistory" title="ดูประวัติและดึงข้อมูลใบสำคัญจ่ายเก่า">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+          ประวัติ / ดึงข้อมูล
+        </button>
+        <button type="button" class="btn btn-green" id="btnPrint" title="พิมพ์ใบสำคัญจ่ายออกทางเครื่องพิมพ์">
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/>
+          </svg>
+          พิมพ์เอกสาร (Print)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Status Notification Banner -->
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+    <span id="statusText"></span>
+    <button type="button" class="status-close" id="statusClose" aria-label="ปิดข้อความ">&times;</button>
+  </div>
+
+  <!-- Main Voucher Paper Area -->
+  <main class="workspace">
+    <form class="voucher-sheet" id="voucherForm" onsubmit="return false;" autocomplete="off">
+
+      <!-- Top Right No. -->
+      <div class="voucher-top-row">
+        <div class="voucher-no-block">
+          <div class="voucher-no-line">
+            <span class="voucher-no-label-th">เลขที่</span>
+            <input type="text" class="paper-input" id="voucherNo" name="voucherNo" aria-label="เลขที่ใบสำคัญจ่าย">
+          </div>
+          <div class="voucher-no-label-en">No.</div>
+        </div>
+      </div>
+
+      <!-- Header -->
+      <div class="voucher-header">
+        <div class="header-logo-container">
+          <div id="logoWrapper" style="width:100%; height:100%;">
+            <!-- Fallback SVG Academic Emblem -->
+            <svg id="fallbackLogoSvg" viewBox="0 0 100 100" width="100%" height="100%">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#222222" stroke-width="1.8"/>
+              <circle cx="50" cy="50" r="41" fill="none" stroke="#222222" stroke-width="0.8" stroke-dasharray="2,2"/>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#222222" stroke-width="1"/>
+              <!-- Torch/Monument & Leaves Symbol -->
+              <path d="M50,18 C51.5,24 54,28 54,34 C54,39 51.5,43 50,43 C48.5,43 46,39 46,34 C46,28 48.5,24 50,18 Z" fill="#222222"/>
+              <path d="M50,48 C35,48 30,35 30,35 C30,35 37,39 50,39 C63,39 70,35 70,35 C70,35 65,48 50,48 Z" fill="#222222"/>
+              <!-- Wreath/Leaves design -->
+              <path d="M30,35 Q24,55 50,75 Q76,55 70,35 Q50,45 30,35 Z" fill="none" stroke="#222222" stroke-width="1.5"/>
+              <path d="M34,60 Q50,55 66,60 L63,52 Q50,47 37,52 Z" fill="#222222"/>
+              <text x="50" y="86" font-family="'Sarabun', sans-serif" font-size="6" font-weight="700" text-anchor="middle" fill="#222222">DCC</text>
+            </svg>
+            <img id="voucherLogoImg" src="" style="display:none; width:100%; height:100%; object-fit:contain; border-radius:50%;" alt="วิทยาลัยอาชีวศึกษาดุสิตพณิชยการ นนทบุรี">
+          </div>
+        </div>
+        <div class="header-text-container">
+          <h2 class="org-name">วิทยาลัยอาชีวศึกษาดุสิตพณิชยการ นนทบุรี</h2>
+          <h3 class="doc-title-th">ใบสำคัญจ่ายเงิน</h3>
+          <p class="doc-title-en">(PAYMENT VOUCHER)</p>
+        </div>
+      </div>
+
+      <!-- Metadata Fields (Project, Prepared date, Paid to, Payment date) -->
+      <div class="meta-grid">
+        <div class="meta-row">
+          <div class="meta-field" style="padding-right: 12px;">
+            <div class="meta-line-top">
+              <span class="meta-label-th">โครงการ/งาน</span>
+              <input type="text" class="paper-input" id="project" name="project" aria-label="โครงการหรืองาน">
+            </div>
+            <span class="meta-label-en">Project</span>
+          </div>
+          <div class="meta-field">
+            <div class="meta-line-top" style="position: relative; padding-right: 20px;">
+              <span class="meta-label-th">วันที่ทำใบสำคัญจ่าย</span>
+              <input type="text" class="paper-input" id="preparedDate" name="preparedDate" aria-label="วันที่ทำใบสำคัญจ่าย">
+              <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                </svg>
+                <input type="date" class="sig-date-picker" data-target="preparedDate">
+              </div>
+            </div>
+            <span class="meta-label-en">Prepared date</span>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <div class="meta-field" style="padding-right: 12px;">
+            <div class="meta-line-top">
+              <span class="meta-label-th">จ่ายให้</span>
+              <input type="text" class="paper-input" id="paidTo" name="paidTo" aria-label="จ่ายให้">
+            </div>
+            <span class="meta-label-en">Paid to</span>
+          </div>
+          <div class="meta-field">
+            <div class="meta-line-top" style="position: relative; padding-right: 20px;">
+              <span class="meta-label-th">กำหนดวันจ่ายเงิน</span>
+              <input type="text" class="paper-input" id="paymentDate" name="paymentDate" aria-label="กำหนดวันจ่ายเงิน">
+              <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                  <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                </svg>
+                <input type="date" class="sig-date-picker" data-target="paymentDate">
+              </div>
+            </div>
+            <span class="meta-label-en">Payment date</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paid Method & Bank Account Box -->
+      <div class="method-bank-row">
+        <div class="method-left">
+          <div class="section-dual-label">
+            <span class="th">วิธีจ่ายเงิน</span>
+            <span class="en">Paid method</span>
+          </div>
+          <div class="radio-stack" role="radiogroup" aria-label="วิธีจ่ายเงิน">
+            <label class="voucher-radio-label">
+              <input type="radio" class="voucher-radio-input" name="paidMethod" value="เงินสด (Cash)">
+              <span>เงินสด (Cash)</span>
+            </label>
+            <label class="voucher-radio-label">
+              <input type="radio" class="voucher-radio-input" name="paidMethod" value="เช็คธนาคาร (Cheque)">
+              <span>เช็คธนาคาร (Cheque)</span>
+            </label>
+            <label class="voucher-radio-label">
+              <input type="radio" class="voucher-radio-input" name="paidMethod" value="โอนเข้าบัญชี (Bank transfer)">
+              <span>โอนเข้าบัญชี (Bank transfer)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="bank-box">
+          <div class="bank-row">
+            <span class="bank-label">ชื่อบัญชี</span>
+            <input type="text" class="paper-input" id="accountName" name="accountName" aria-label="ชื่อบัญชี">
+          </div>
+          <div class="bank-row">
+            <span class="bank-label">ธนาคาร</span>
+            <input type="text" class="paper-input" id="bankName" name="bankName" aria-label="ธนาคาร">
+          </div>
+          <div class="bank-row">
+            <span class="bank-label">เลขที่บัญชี</span>
+            <input type="text" class="paper-input" id="accountNumber" name="accountNumber" aria-label="เลขที่บัญชี">
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Condition -->
+      <div class="condition-row">
+        <div class="section-dual-label">
+          <span class="th">เงื่อนไขการจ่าย</span>
+          <span class="en">Payment condition</span>
+        </div>
+        <div class="radio-stack" role="radiogroup" aria-label="เงื่อนไขการจ่าย">
+          <label class="voucher-radio-label">
+            <input type="radio" class="voucher-radio-input" name="paymentCondition" value="เบิกจ่ายครั้งเดียว (One time payment)">
+            <span>เบิกจ่ายครั้งเดียว (One time payment)</span>
+          </label>
+          <label class="voucher-radio-label">
+            <input type="radio" class="voucher-radio-input" name="paymentCondition" value="เบิกจ่ายและรอสรุปภายหลัง (Payment to be cleared later)">
+            <span>เบิกจ่ายและรอสรุปภายหลัง (Payment to be cleared later)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Items Table (10 rows matching physical form) -->
+      <table class="voucher-table" aria-label="รายการเบิกจ่าย">
+        <colgroup>
+          <col class="col-item">
+          <col class="col-tx">
+          <col class="col-baht">
+          <col class="col-satang">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>
+              <span class="th-main">ลำดับ</span>
+              <span class="th-sub">Item</span>
+            </th>
+            <th>
+              <span class="th-main">รายการ</span>
+              <span class="th-sub">Transaction</span>
+            </th>
+            <th colspan="2">
+              <span class="th-main">จำนวนเงิน (บาท)</span>
+              <span class="th-sub">Amount (Baht)</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="itemsTableBody">
+          <!-- Populated dynamically with 10 rows -->
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="2" class="total-label-cell">
+              <div class="total-label-inner">
+                <span class="total-title">รวม (Total)</span>
+                <div class="total-words-wrap">
+                  <span class="total-words-bracket">(</span>
+                  <input type="text" class="total-words-input" id="totalWords" name="totalWords" aria-label="จำนวนเงินตัวอักษร" placeholder="ตัวอักษรจะคำนวณอัตโนมัติ หรือพิมพ์แก้ไขได้">
+                  <span class="total-words-bracket">)</span>
+                </div>
+              </div>
+            </td>
+            <td class="total-amount-cell" id="totalBahtCell"></td>
+            <td class="total-satang-cell" id="totalSatangCell"></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- Explanation (3 Dotted Lines) -->
+      <div class="explanation-block">
+        <div class="explanation-line-1">
+          <span class="explanation-label">คำอธิบาย Explanation</span>
+          <input type="text" class="paper-input" id="explanation1" name="explanation1" aria-label="คำอธิบาย บรรทัดที่ 1">
+        </div>
+        <div>
+          <input type="text" class="paper-input" id="explanation2" name="explanation2" aria-label="คำอธิบาย บรรทัดที่ 2">
+        </div>
+        <div>
+          <input type="text" class="paper-input" id="explanation3" name="explanation3" aria-label="คำอธิบาย บรรทัดที่ 3">
+        </div>
+      </div>
+
+      <!-- 5-Column Signature Table -->
+      <table class="signature-table" aria-label="สำหรับลงนาม">
+        <thead>
+          <tr>
+            <th>
+              <span class="th-main">จัดทำโดย</span>
+              <span class="th-sub">Prepared by</span>
+            </th>
+            <th>
+              <span class="th-main">ตรวจสอบโดย</span>
+              <span class="th-sub">Checked by</span>
+            </th>
+            <th>
+              <span class="th-main">อนุมัติโดย</span>
+              <span class="th-sub">Approved by</span>
+            </th>
+            <th>
+              <span class="th-main">ผู้รับเงิน</span>
+              <span class="th-sub">Received by</span>
+            </th>
+            <th>
+              <span class="th-main">ผู้จ่ายเงิน</span>
+              <span class="th-sub">Paid by</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="sig-body-cell">
+              <div class="sig-cell-inner">
+                <input type="text" class="sig-name-input" id="sigPreparedName" aria-label="ผู้จัดทำ">
+                <div class="sig-date-line">
+                  <input type="text" class="sig-date-input" id="sigPreparedDate" placeholder="....../....../......" aria-label="วันที่จัดทำ">
+                  <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                    <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                    <input type="date" class="sig-date-picker" data-target="sigPreparedDate">
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="sig-body-cell">
+              <div class="sig-cell-inner">
+                <input type="text" class="sig-name-input" id="sigCheckedName" aria-label="ผู้ตรวจสอบ">
+                <div class="sig-date-line">
+                  <input type="text" class="sig-date-input" id="sigCheckedDate" placeholder="....../....../......" aria-label="วันที่ตรวจสอบ">
+                  <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                    <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                    <input type="date" class="sig-date-picker" data-target="sigCheckedDate">
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="sig-body-cell">
+              <div class="sig-cell-inner">
+                <input type="text" class="sig-name-input" id="sigApprovedName" aria-label="ผู้อนุมัติ">
+                <div class="sig-date-line">
+                  <input type="text" class="sig-date-input" id="sigApprovedDate" placeholder="....../....../......" aria-label="วันที่อนุมัติ">
+                  <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                    <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                    <input type="date" class="sig-date-picker" data-target="sigApprovedDate">
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="sig-body-cell">
+              <div class="sig-cell-inner">
+                <input type="text" class="sig-name-input" id="sigReceivedName" aria-label="ผู้รับเงิน">
+                <div class="sig-date-line">
+                  <input type="text" class="sig-date-input" id="sigReceivedDate" placeholder="....../....../......" aria-label="วันที่รับเงิน">
+                  <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                    <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                    <input type="date" class="sig-date-picker" data-target="sigReceivedDate">
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="sig-body-cell">
+              <div class="sig-cell-inner">
+                <input type="text" class="sig-name-input" id="sigPaidName" aria-label="ผู้จ่ายเงิน">
+                <div class="sig-date-line">
+                  <input type="text" class="sig-date-input" id="sigPaidDate" placeholder="....../....../......" aria-label="วันที่จ่ายเงิน">
+                  <div class="sig-date-picker-container" title="เลือกจากปฏิทิน">
+                    <svg class="sig-date-picker-icon" viewBox="0 0 24 24">
+                      <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zm-4 4h2v2h-2zm4 0h2v2h-2z"/>
+                    </svg>
+                    <input type="date" class="sig-date-picker" data-target="sigPaidDate">
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </form>
+  </main>
+
+  <!-- Google Sheets Setup Modal -->
+  <div class="modal-backdrop" id="sheetModal" role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="sheetModalTitle">เชื่อมต่อฐานข้อมูล Google Sheets</h2>
+        <button type="button" class="status-close" id="btnCloseModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="scriptUrlInput">Google Apps Script Web App URL</label>
+          <input type="url" class="ui-input" id="scriptUrlInput" placeholder="about:invalid#zPythonSafez">
+        </div>
+
+        <div class="form-group">
+          <label>วิธีติดตั้ง Google Apps Script ใน Google Sheet ของคุณ (ใช้เวลาประมาณ 1 นาที)</label>
+          <ol class="steps-list">
+            <li>สร้างไฟล์ Google Sheet ใหม่ แล้วไปที่เมนู <strong>ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
+            <li>ลบโค้ดเดิมออกทั้งหมด แล้วคัดลอกโค้ดด้านล่างนี้ไปวางแทนที่ จากนั้นกดบันทึก</li>
+            <li>คลิกปุ่ม <strong>ทำให้ใช้งานได้ (Deploy) &gt; การทำให้ใช้งานได้รายการใหม่ (New deployment)</strong></li>
+            <li>เลือกประเภทเป็น <strong>เว็บแอป (Web app)</strong> ตั้งค่าผู้มีสิทธิ์เข้าถึง (Who has access) เป็น <strong>ทุกคน (Anyone)</strong> แล้วกด Deploy</li>
+            <li>คัดลอก <strong>Web App URL</strong> ที่ได้ มาวางในช่องด้านบนแล้วกดบันทึกการตั้งค่า</li>
+          </ol>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label>โค้ดสำหรับวางใน Apps Script (Code.gs)</label>
+            <button type="button" class="btn btn-secondary" id="btnCopyGas" style="padding:4px 10px; font-size:12.5px;">คัดลอกโค้ด</button>
+          </div>
+          <pre class="code-box" id="gasCodeBlock">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var settingsSheet = ss.getSheetByName("Settings");
+  
+  if (settingsSheet) {
+    var logoBase64 = settingsSheet.getRange("A1").getValue();
+    if (logoBase64) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", logo: logoBase64 }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "No custom logo" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  
+  // ตรวจสอบรหัสผ่านแอดมิน (Passcode Verification)
+  if (data.action === "verifyPasscode") {
+    var correctPasscode = "123456"; // รหัสผ่านที่เก็บไว้ใน Apps Script
+    if (data.passcode === correctPasscode) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "success", authorized: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    } else {
+      return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "รหัสผ่านไม่ถูกต้อง" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
+  // บันทึกโลโก้สถาบัน (Save Logo)
+  if (data.action === "saveLogo") {
+    var settingsSheet = ss.getSheetByName("Settings");
+    if (!settingsSheet) {
+      settingsSheet = ss.insertSheet("Settings");
+    }
+    settingsSheet.getRange("A1").setValue(data.logo);
+    return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // รีเซ็ตโลโก้สถาบัน (Reset Logo)
+  if (data.action === "resetLogo") {
+    var settingsSheet = ss.getSheetByName("Settings");
+    if (settingsSheet) {
+      settingsSheet.getRange("A1").clearContent();
+    }
+    return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // หากไม่มีคอลัมน์หัวตาราง ให้สร้างคอลัมน์ใหม่
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Timestamp", "เลขที่ (No.)", "วันที่ทำใบสำคัญจ่าย", "โครงการ/งาน",
+      "จ่ายให้", "กำหนดวันจ่ายเงิน", "วิธีจ่ายเงิน", "ชื่อบัญชี",
+      "ธนาคาร", "เลขที่บัญชี", "เงื่อนไขการจ่าย", "รายการเบิกจ่าย",
+      "รวมจำนวนเงิน (บาท)", "จำนวนเงินตัวอักษร", "คำอธิบาย",
+      "จัดทำโดย", "ตรวจสอบโดย", "อนุมัติโดย", "ผู้รับเงิน", "ผู้จ่ายเงิน"
+    ]);
+  }
+  
+  sheet.appendRow([
+    new Date(),
+    data.voucherNo || "",
+    data.preparedDate || "",
+    data.project || "",
+    data.paidTo || "",
+    data.paymentDate || "",
+    data.paidMethod || "",
+    data.accountName || "",
+    data.bankName || "",
+    data.accountNumber || "",
+    data.paymentCondition || "",
+    data.itemsSummary || "",
+    data.totalAmountFormatted || "0.00",
+    data.totalWords || "",
+    data.explanation || "",
+    data.preparedBy || "",
+    data.checkedBy || "",
+    data.approvedBy || "",
+    data.receivedBy || "",
+    data.paidBy || ""
+  ]);
+  
+  return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelModal">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="btnSaveUrl">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo Config Modal -->
+  <div class="modal-backdrop" id="logoModal" role="dialog" aria-modal="true" aria-labelledby="logoModalTitle">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 id="logoModalTitle">ตั้งค่าโลโก้เอกสาร</h2>
+        <button type="button" class="status-close" id="btnCloseLogoModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+        <div style="width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--border); padding: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; box-shadow: var(--shadow-sm);">
+          <img id="logoPreviewImg" src="" style="width: 100%; height: 100%; object-fit: contain; border-radius: 50%;" alt="ตัวอย่างโลโก้">
+        </div>
+        <p style="font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.4;">เลือกอัปโหลดรูปภาพใหม่จากเครื่องของคุณเพื่อใช้เป็นตราโลโก้สถาบันที่มุมซ้ายบนของใบสำคัญจ่าย</p>
+        
+        <div style="width: 100%;">
+          <label for="logoFileInput" class="btn btn-secondary" style="justify-content: center; width: 100%; display: flex; border-style: dashed; border-color: var(--brand); padding: 12px;">
+            <svg class="btn-icon" viewBox="0 0 24 24" style="fill: var(--brand); margin-right: 6px;">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+            </svg>
+            คลิกเพื่อเลือกไฟล์รูปภาพโลโก้...
+          </label>
+          <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; width: 100%;">
+        <button type="button" class="btn btn-secondary" id="btnResetLogo" style="color: #dc2626; border-color: #fee2e2;">ใช้โลโก้เริ่มต้น</button>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-secondary" id="btnCancelLogoModal">ยกเลิก</button>
+          <button type="button" class="btn btn-primary" id="btnSaveLogo">บันทึกโลโก้ใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-card" style="max-width: 820px;">
+      <div class="modal-header">
+        <h2 id="historyModalTitle">ประวัติการบันทึกใบสำคัญจ่าย</h2>
+        <button type="button" class="status-close" id="btnCloseHistoryModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 0; overflow-y: auto; max-height: 60vh;">
+        <div id="historyEmptyState" style="padding: 48px 20px; text-align: center; color: var(--muted);">
+          <svg class="btn-icon" viewBox="0 0 24 24" style="width: 48px; height: 48px; fill: #98a2b3; margin: 0 auto 12px; display: block;">
+            <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+          </svg>
+          <p style="font-size: 15px; font-weight: 700; margin: 0 0 6px; color: var(--ink);">ยังไม่มีประวัติการทำรายการ</p>
+          <p style="font-size: 13.5px; margin: 0;">เมื่อท่านกด "บันทึกข้อมูลลง Sheet" ประวัติการกรอกใบเบิกงบประมาณจะถูกจัดเก็บไว้ที่นี่โดยอัตโนมัติ</p>
+        </div>
+        
+        <div id="historyTableContainer" style="display: none; width: 100%;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px; text-align: left;">
+            <thead>
+              <tr style="background: #f2f4f7; border-bottom: 1px solid var(--border);">
+                <th style="padding: 12px 16px; font-weight: 600; color: var(--muted); width: 160px;">วัน-เวลาที่บันทึก</th>
+                <th style="padding: 12px 16px; font-weight: 600; color: var(--muted); width: 110px;">เลขที่ใบสำคัญ</th>
+                <th style="padding: 12px 16px; font-weight: 600; color: var(--muted);">โครงการ / ผู้รับเงิน</th>
+                <th style="padding: 12px 16px; font-weight: 600; color: var(--muted); text-align: right; width: 130px;">จำนวนเงิน (บาท)</th>
+                <th style="padding: 12px 16px; font-weight: 600; color: var(--muted); text-align: center; width: 160px;">การจัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" style="background: #ffffff;">
+              <!-- Rows will be injected here dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; background: #f9fafb;">
+        <button type="button" class="btn btn-secondary" id="btnClearAllHistory" style="color: #dc2626; border-color: #fee2e2;">ล้างประวัติทั้งหมด</button>
+        <button type="button" class="btn btn-secondary" id="btnCloseHistory">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginModalTitle">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <h2 id="adminLoginModalTitle">เข้าสู่ระบบแอดมิน (Admin Login)</h2>
+        <button type="button" class="status-close" id="btnCloseAdminLoginModal" aria-label="ปิดหน้าต่าง">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: var(--muted); margin: 0 0 16px; line-height: 1.45;">กรุณากรอกรหัสผ่านแอดมินเพื่อเข้าสู่การตั้งค่าโลโก้, ตั้งค่า Google Sheets และดึงข้อมูลประวัติการทำรายการ</p>
+        <div class="form-group">
+          <label for="adminPasscodeInput">รหัสผ่านแอดมิน (Passcode)</label>
+          <input type="password" class="ui-input" id="adminPasscodeInput" placeholder="กรอกรหัสผ่าน (เช่น 123456)" style="font-size: 16px; text-align: center; letter-spacing: 4px;">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelAdminLoginModal">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitAdminLogin">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ROW_COUNT = 10;
+      const STORAGE_KEY_URL = 'dusit_voucher_gas_url';
+      let userEditedWordsManually = false;
+      let isAdmin = false;
+
+      const itemsTableBody = document.getElementById('itemsTableBody');
+      const totalBahtCell = document.getElementById('totalBahtCell');
+      const totalSatangCell = document.getElementById('totalSatangCell');
+      const totalWordsInput = document.getElementById('totalWords');
+      const statusBanner = document.getElementById('statusBanner');
+      const statusText = document.getElementById('statusText');
+
+      // Admin access control helper
+      function getAdminState() {
+        try {
+          return sessionStorage.getItem('dusit_voucher_is_admin') === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setAdminState(val) {
+        try {
+          sessionStorage.setItem('dusit_voucher_is_admin', val ? 'true' : 'false');
+        } catch (e) {}
+      }
+
+      function updateAdminView() {
+        const btnConfigLogo = document.getElementById('btnConfigLogo');
+        const btnConfigSheet = document.getElementById('btnConfigSheet');
+        const btnHistory = document.getElementById('btnHistory');
+        const adminBadge = document.getElementById('adminBadge');
+        const adminBtnText = document.getElementById('adminBtnText');
+
+        if (isAdmin) {
+          btnConfigLogo.style.display = 'inline-flex';
+          btnConfigSheet.style.display = 'inline-flex';
+          btnHistory.style.display = 'inline-flex';
+          adminBadge.style.display = 'inline-flex';
+          adminBtnText.textContent = 'ออกจากระบบแอดมิน';
+        } else {
+          btnConfigLogo.style.display = 'none';
+          btnConfigSheet.style.display = 'none';
+          btnHistory.style.display = 'none';
+          adminBadge.style.display = 'none';
+          adminBtnText.textContent = 'เข้าสู่ระบบแอดมิน';
+        }
+      }
+
+      // Generate 10 item rows matching the paper voucher
+      function buildTableRows() {
+        itemsTableBody.innerHTML = '';
+        for (let i = 1; i <= ROW_COUNT; i++) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>
+              <input type="text" class="cell-input cell-center item-no" data-row="${i}" aria-label="ลำดับที่ ${i}">
+            </td>
+            <td>
+              <input type="text" class="cell-input item-desc" data-row="${i}" aria-label="รายการที่ ${i}">
+            </td>
+            <td>
+              <input type="text" inputmode="numeric" class="cell-input cell-right item-baht" data-row="${i}" aria-label="จำนวนเงินบาท แถวที่ ${i}">
+            </td>
+            <td>
+              <input type="text" inputmode="numeric" maxlength="2" class="cell-input cell-center item-satang" data-row="${i}" aria-label="จำนวนเงินสตางค์ แถวที่ ${i}">
+            </td>
+          `;
+          itemsTableBody.appendChild(tr);
+        }
+
+        // Attach listeners for live calculation and number formatting
+        itemsTableBody.querySelectorAll('.item-baht').forEach((input) => {
+          input.addEventListener('focus', function () {
+            const raw = this.value.replace(/,/g, '').trim();
+            this.value = raw;
+          });
+          input.addEventListener('blur', function () {
+            const clean = this.value.replace(/[^\d]/g, '');
+            if (clean !== '') {
+              this.value = Number(clean).toLocaleString('en-US');
+            } else {
+              this.value = '';
+            }
+            recalculateTotals();
+          });
+          input.addEventListener('input', recalculateTotals);
+        });
+
+        itemsTableBody.querySelectorAll('.item-satang').forEach((input) => {
+          input.addEventListener('blur', function () {
+            const clean = this.value.replace(/[^\d]/g, '');
+            if (clean !== '') {
+              this.value = clean.padStart(2, '0').slice(0, 2);
+            } else {
+              this.value = '';
+            }
+            recalculateTotals();
+          });
+          input.addEventListener('input', recalculateTotals);
+        });
+      }
+
+      // Convert integer number to Thai reading
+      function integerToThaiWords(num) {
+        if (num === 0) return 'ศูนย์';
+        const digits = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'];
+        const positions = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+
+        function convertUnderMillion(n) {
+          const str = String(n);
+          const len = str.length;
+          let out = '';
+          for (let i = 0; i < len; i++) {
+            const d = parseInt(str[i], 10);
+            const pos = len - i - 1;
+            if (d === 0) continue;
+            if (pos === 1 && d === 1) {
+              out += 'สิบ';
+            } else if (pos === 1 && d === 2) {
+              out += 'ยี่สิบ';
+            } else if (pos === 0 && d === 1 && len > 1) {
+              out += 'เอ็ด';
+            } else {
+              out += digits[d] + positions[pos];
+            }
+          }
+          return out;
+        }
+
+        let result = '';
+        let remaining = Math.floor(num);
+        let millionCount = 0;
+
+        while (remaining > 0) {
+          const chunk = remaining % 1000000;
+          if (chunk > 0) {
+            const chunkWords = convertUnderMillion(chunk);
+            const suffix = 'ล้าน'.repeat(millionCount);
+            result = chunkWords + suffix + result;
+          } else if (millionCount > 0) {
+            result = 'ล้าน' + result;
+          }
+          remaining = Math.floor(remaining / 1000000);
+          millionCount++;
+        }
+        return result;
+      }
+
+      function bahtToThaiText(baht, satang) {
+        if (baht === 0 && satang === 0) return '';
+        let text = '';
+        if (baht > 0) {
+          text += integerToThaiWords(baht) + 'บาท';
+        }
+        if (satang > 0) {
+          text += integerToThaiWords(satang) + 'สตางค์';
+        } else {
+          text += 'ถ้วน';
+        }
+        return text;
+      }
+
+      function recalculateTotals() {
+        let totalSatangAll = 0;
+        let hasAnyValue = false;
+
+        for (let i = 1; i <= ROW_COUNT; i++) {
+          const bahtEl = itemsTableBody.querySelector(`.item-baht[data-row="${i}"]`);
+          const satangEl = itemsTableBody.querySelector(`.item-satang[data-row="${i}"]`);
+
+          const bStr = (bahtEl.value || '').replace(/[^\d]/g, '');
+          const sStr = (satangEl.value || '').replace(/[^\d]/g, '');
+
+          if (bStr !== '' || sStr !== '') {
+            hasAnyValue = true;
+            const bVal = bStr ? parseInt(bStr, 10) : 0;
+            const sVal = sStr ? parseInt(sStr.padEnd(2, '0').slice(0, 2), 10) : 0;
+            totalSatangAll += (bVal * 100) + sVal;
+          }
+        }
+
+        if (!hasAnyValue) {
+          totalBahtCell.textContent = '';
+          totalSatangCell.textContent = '';
+          if (!userEditedWordsManually) {
+            totalWordsInput.value = '';
+          }
+          return { baht: 0, satang: 0, hasAnyValue: false };
+        }
+
+        const finalBaht = Math.floor(totalSatangAll / 100);
+        const finalSatang = totalSatangAll % 100;
+
+        totalBahtCell.textContent = finalBaht.toLocaleString('en-US');
+        totalSatangCell.textContent = finalSatang > 0 ? String(finalSatang).padStart(2, '0') : '00';
+
+        if (!userEditedWordsManually) {
+          totalWordsInput.value = bahtToThaiText(finalBaht, finalSatang);
+        }
+
+        return { baht: finalBaht, satang: finalSatang, hasAnyValue: true };
+      }
+
+      totalWordsInput.addEventListener('input', function () {
+        userEditedWordsManually = this.value.trim() !== '';
+      });
+
+      // Modern SweetAlert2 Toasts config
+      const Toast = typeof Swal !== 'undefined' ? Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener('mouseenter', Swal.stopTimer);
+          toast.addEventListener('mouseleave', Swal.resumeTimer);
+        }
+      }) : null;
+
+      function showStatus(message, type) {
+        if (typeof Swal !== 'undefined' && Toast) {
+          Toast.fire({
+            icon: type || 'info',
+            title: message
+          });
+        } else {
+          statusText.textContent = message;
+          statusBanner.className = 'status-banner show ' + (type || 'info');
+        }
+      }
+
+      // Modern Swal alerts with fallback to native alert/confirm
+      function swalAlert(title, text, icon) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: title,
+            text: text,
+            icon: icon || 'info',
+            confirmButtonText: 'ตกลง',
+            confirmButtonColor: '#1d4ed8',
+            customClass: {
+              popup: 'swal2-custom-popup'
+            }
+          });
+        } else {
+          alert(title + (text ? '\n' + text : ''));
+        }
+      }
+
+      function swalConfirm(title, text, icon, onConfirm) {
+        if (typeof Swal !== 'undefined') {
+          Swal.fire({
+            title: title,
+            text: text,
+            icon: icon || 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'ตกลง',
+            cancelButtonText: 'ยกเลิก',
+            confirmButtonColor: '#1d4ed8',
+            cancelButtonColor: '#475569',
+            customClass: {
+              popup: 'swal2-custom-popup'
+            }
+          }).then((result) => {
+            if (result.isConfirmed && onConfirm) {
+              onConfirm();
+            }
+          });
+        } else {
+          if (confirm(title + (text ? '\n' + text : ''))) {
+            if (onConfirm) onConfirm();
+          }
+        }
+      }
+
+      document.getElementById('statusClose').addEventListener('click', function () {
+        statusBanner.classList.remove('show');
+      });
+
+      function clearFormSilently() {
+        document.getElementById('voucherForm').reset();
+        userEditedWordsManually = false;
+        totalBahtCell.textContent = '';
+        totalSatangCell.textContent = '';
+        totalWordsInput.value = '';
+      }
+
+      document.getElementById('btnClearForm').addEventListener('click', function () {
+        clearFormSilently();
+        showStatus('ล้างข้อมูลในใบสำคัญจ่ายเรียบร้อยแล้ว', 'info');
+      });
+
+      // Print handler
+      document.getElementById('btnPrint').addEventListener('click', function () {
+        showStatus('กำลังเรียกหน้าต่างพิมพ์เอกสาร (หากเปิดในโหมดตัวอย่างและหน้าต่างพิมพ์ไม่แสดง สามารถกดปุ่ม Download มุมขวาบนเพื่อเปิดไฟล์พิมพ์ในเบราว์เซอร์ได้ทันที)', 'info');
+        window.print();
+        
+        // Automatically clear/reset the form immediately after printing
+        setTimeout(() => {
+          clearFormSilently();
+          showStatus('สั่งพิมพ์และล้างข้อมูลในฟอร์มเรียบร้อยแล้วเพื่อความสะดวกในการเริ่มใบใหม่', 'success');
+        }, 500);
+      });
+
+      // Google Sheets Modal Logic
+      const sheetModal = document.getElementById('sheetModal');
+      const scriptUrlInput = document.getElementById('scriptUrlInput');
+
+      function getSavedScriptUrl() {
+        try {
+          return localStorage.getItem(STORAGE_KEY_URL) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function setSavedScriptUrl(url) {
+        try {
+          localStorage.setItem(STORAGE_KEY_URL, url);
+        } catch (e) {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      function openSheetModal() {
+        scriptUrlInput.value = getSavedScriptUrl();
+        sheetModal.classList.add('open');
+        scriptUrlInput.focus();
+      }
+
+      function closeSheetModal() {
+        sheetModal.classList.remove('open');
+      }
+
+      document.getElementById('btnConfigSheet').addEventListener('click', openSheetModal);
+      document.getElementById('btnCloseModal').addEventListener('click', closeSheetModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeSheetModal);
+
+      document.getElementById('btnSaveUrl').addEventListener('click', function () {
+        const url = scriptUrlInput.value.trim();
+        setSavedScriptUrl(url);
+        closeSheetModal();
+        if (url) {
+          showStatus('บันทึก Web App URL สำหรับเชื่อมต่อ Google Sheets เรียบร้อยแล้ว', 'success');
+        } else {
+          showStatus('ล้างค่า Web App URL เรียบร้อยแล้ว', 'info');
+        }
+      });
+
+      document.getElementById('btnCopyGas').addEventListener('click', function () {
+        const code = document.getElementById('gasCodeBlock').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => {
+            this.textContent = 'คัดลอกแล้ว!';
+            setTimeout(() => { this.textContent = 'คัดลอกโค้ด'; }, 2000);
+          });
+        }
+      });
+
+      // Gather form payload and send to Google Sheets
+      document.getElementById('btnSaveSheet').addEventListener('click', async function () {
+        const url = getSavedScriptUrl() || scriptUrlInput.value.trim();
+        if (!url) {
+          openSheetModal();
+          showStatus('กรุณาระบุ Google Apps Script Web App URL ก่อนบันทึกข้อมูลไปยัง Google Sheets', 'info');
+          return;
+        }
+
+        const totals = recalculateTotals();
+        const itemsList = [];
+        for (let i = 1; i <= ROW_COUNT; i++) {
+          const no = itemsTableBody.querySelector(`.item-no[data-row="${i}"]`).value.trim();
+          const desc = itemsTableBody.querySelector(`.item-desc[data-row="${i}"]`).value.trim();
+          const b = itemsTableBody.querySelector(`.item-baht[data-row="${i}"]`).value.trim();
+          const s = itemsTableBody.querySelector(`.item-satang[data-row="${i}"]`).value.trim();
+          if (desc || b || s) {
+            const amt = `${b || '0'}.${(s || '00').padStart(2, '0')}`;
+            itemsList.push(`${no ? no + '. ' : ''}${desc} (${amt} บาท)`);
+          }
+        }
+
+        const paidMethodEl = document.querySelector('input[name="paidMethod"]:checked');
+        const conditionEl = document.querySelector('input[name="paymentCondition"]:checked');
+
+        const explanations = [
+          document.getElementById('explanation1').value.trim(),
+          document.getElementById('explanation2').value.trim(),
+          document.getElementById('explanation3').value.trim()
+        ].filter(Boolean).join(' ');
+
+        const payload = {
+          voucherNo: document.getElementById('voucherNo').value.trim(),
+          preparedDate: document.getElementById('preparedDate').value.trim(),
+          project: document.getElementById('project').value.trim(),
+          paidTo: document.getElementById('paidTo').value.trim(),
+          paymentDate: document.getElementById('paymentDate').value.trim(),
+          paidMethod: paidMethodEl ? paidMethodEl.value : '',
+          accountName: document.getElementById('accountName').value.trim(),
+          bankName: document.getElementById('bankName').value.trim(),
+          accountNumber: document.getElementById('accountNumber').value.trim(),
+          paymentCondition: conditionEl ? conditionEl.value : '',
+          itemsSummary: itemsList.join(' | '),
+          totalAmountFormatted: totals.hasAnyValue
+            ? `${totals.baht.toLocaleString('en-US')}.${String(totals.satang).padStart(2, '0')}`
+            : '0.00',
+          totalWords: totalWordsInput.value.trim(),
+          explanation: explanations,
+          preparedBy: [document.getElementById('sigPreparedName').value.trim(), document.getElementById('sigPreparedDate').value.trim()].filter(Boolean).join(' '),
+          checkedBy: [document.getElementById('sigCheckedName').value.trim(), document.getElementById('sigCheckedDate').value.trim()].filter(Boolean).join(' '),
+          approvedBy: [document.getElementById('sigApprovedName').value.trim(), document.getElementById('sigApprovedDate').value.trim()].filter(Boolean).join(' '),
+          receivedBy: [document.getElementById('sigReceivedName').value.trim(), document.getElementById('sigReceivedDate').value.trim()].filter(Boolean).join(' '),
+          paidBy: [document.getElementById('sigPaidName').value.trim(), document.getElementById('sigPaidDate').value.trim()].filter(Boolean).join(' ')
+        };
+
+        const btn = this;
+        const originalText = btn.textContent;
+        btn.textContent = 'กำลังบันทึก...';
+        btn.classList.add('btn-disabled');
+        btn.disabled = true;
+
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          saveToLocalHistory(); // Save to local history list automatically
+          showStatus('ส่งข้อมูลใบสำคัญจ่ายไปยัง Google Sheets เรียบร้อยแล้ว', 'success');
+        } catch (err) {
+          showStatus('เกิดข้อผิดพลาดในการเชื่อมต่อกับ Google Sheets กรุณาตรวจสอบ Web App URL อีกครั้ง', 'error');
+        } finally {
+          btn.textContent = originalText;
+          btn.classList.remove('btn-disabled');
+          btn.disabled = false;
+        }
+      });
+
+      // Convert selected date into Thai style
+      function formatThaiShortDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        const day = d.getDate();
+        const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+        const month = months[d.getMonth()];
+        const year = (d.getFullYear() + 543) % 100; // short Thai year e.g. 69
+        return `${day} / ${month} / ${year}`;
+      }
+
+      function formatThaiFullDate(dateStr) {
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return '';
+        const day = d.getDate();
+        const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+        const month = months[d.getMonth()];
+        const year = d.getFullYear() + 543; // full Thai Buddhist year e.g. 2569
+        return `${day} ${month} ${year}`;
+      }
+
+      // Initialize all date pickers
+      function initDatePickers() {
+        document.querySelectorAll('.sig-date-picker').forEach(picker => {
+          picker.addEventListener('change', function () {
+            const targetId = this.getAttribute('data-target');
+            const targetInput = document.getElementById(targetId);
+            if (targetInput && this.value) {
+              if (targetId === 'preparedDate' || targetId === 'paymentDate') {
+                targetInput.value = formatThaiFullDate(this.value);
+              } else {
+                targetInput.value = formatThaiShortDate(this.value);
+              }
+            }
+          });
+        });
+      }
+
+      // Automatically crop logo from 222995.jpg if available
+      function extractLogoFromSource() {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          
+          // Crop dimensions of original 222995.jpg: 1108 x 1477
+          const cropX = 75;
+          const cropY = 25;
+          const cropSize = 145;
+          
+          canvas.width = cropSize;
+          canvas.height = cropSize;
+          
+          // Apply circular mask for perfectly circular logo
+          ctx.beginPath();
+          ctx.arc(cropSize / 2, cropSize / 2, cropSize / 2, 0, Math.PI * 2);
+          ctx.clip();
+          
+          ctx.drawImage(img, cropX, cropY, cropSize, cropSize, 0, 0, cropSize, cropSize);
+          
+          const logoImg = document.getElementById('voucherLogoImg');
+          const fallbackLogoSvg = document.getElementById('fallbackLogoSvg');
+          if (logoImg && fallbackLogoSvg) {
+            logoImg.src = canvas.toDataURL('image/png');
+            logoImg.style.display = 'block';
+            fallbackLogoSvg.style.display = 'none';
+          }
+        };
+        img.onerror = function () {
+          console.log('Using beautiful vector SVG logo as fallback');
+        };
+        img.src = '222995.jpg';
+      }
+
+      // Load logo with custom storage fallback
+      async function loadLogo() {
+        const logoImg = document.getElementById('voucherLogoImg');
+        const fallbackLogoSvg = document.getElementById('fallbackLogoSvg');
+        
+        let customLogo = '';
+        try {
+          customLogo = localStorage.getItem('dusit_voucher_custom_logo') || '';
+        } catch (e) {}
+
+        if (customLogo) {
+          logoImg.src = customLogo;
+          logoImg.style.display = 'block';
+          fallbackLogoSvg.style.display = 'none';
+        } else {
+          extractLogoFromSource();
+        }
+
+        // ตรวจสอบและดึงโลโก้เวอร์ชันล่าสุดจาก Google Sheets (คลาวด์) มาอัปเดตแบบเรียลไทม์เพื่อให้ทุกเครื่องเห็นตรงกัน
+        const url = getSavedScriptUrl();
+        if (url) {
+          try {
+            const response = await fetch(url);
+            const result = await response.json();
+            if (result && result.status === 'success') {
+              if (result.logo) {
+                localStorage.setItem('dusit_voucher_custom_logo', result.logo);
+                logoImg.src = result.logo;
+                logoImg.style.display = 'block';
+                fallbackLogoSvg.style.display = 'none';
+              }
+              if (result.history) {
+                localStorage.setItem('dusit_voucher_cloud_history', JSON.stringify(result.history));
+              }
+            }
+          } catch (err) {
+            console.log("Could not download cloud logo, using local/cache:", err);
+          }
+        }
+      }
+
+      // Logo Modal Controls
+      const logoModal = document.getElementById('logoModal');
+      const logoFileInput = document.getElementById('logoFileInput');
+      const logoPreviewImg = document.getElementById('logoPreviewImg');
+      let currentSelectedLogoDataUrl = '';
+
+      function openLogoModal() {
+        const logoImg = document.getElementById('voucherLogoImg');
+        logoPreviewImg.src = logoImg.src || '';
+        currentSelectedLogoDataUrl = '';
+        logoModal.classList.add('open');
+      }
+
+      function closeLogoModal() {
+        logoModal.classList.remove('open');
+      }
+
+      document.getElementById('btnConfigLogo').addEventListener('click', openLogoModal);
+      document.getElementById('btnCloseLogoModal').addEventListener('click', closeLogoModal);
+      document.getElementById('btnCancelLogoModal').addEventListener('click', closeLogoModal);
+      document.getElementById('btnCancelLogoModal').addEventListener('click', closeLogoModal);
+
+      logoFileInput.addEventListener('change', function (e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            const img = new Image();
+            img.onload = function () {
+              const canvas = document.createElement('canvas');
+              const ctx = canvas.getContext('2d');
+              
+              // ย่อขนาดโลโก้ลงเหลือ 120x120 พิกเซล เพื่อให้รหัส Base64 มีขนาดเล็กและส่งขึ้น Google Sheet A1 ได้อย่างปลอดภัย
+              const maxDim = 120;
+              canvas.width = maxDim;
+              canvas.height = maxDim;
+              
+              // วาดรูปให้ได้วงกลมตัดครอปสวยงาม
+              ctx.drawImage(img, 0, 0, img.width, img.height, 0, 0, maxDim, maxDim);
+              
+              // บีบอัดเป็น JPEG คุณภาพ 0.85 เพื่อคุมขนาดไฟล์ไม่เกิน 15KB
+              currentSelectedLogoDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              logoPreviewImg.src = currentSelectedLogoDataUrl;
+            };
+            img.src = evt.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.getElementById('btnSaveLogo').addEventListener('click', async function () {
+        if (currentSelectedLogoDataUrl) {
+          try {
+            localStorage.setItem('dusit_voucher_custom_logo', currentSelectedLogoDataUrl);
+            
+            const url = getSavedScriptUrl();
+            if (url) {
+              const btnSave = document.getElementById('btnSaveLogo');
+              const originalText = btnSave.textContent;
+              btnSave.textContent = 'กำลังอัปโหลดไปยังชีต...';
+              btnSave.disabled = true;
+              
+              try {
+                // ส่งรูปภาพตราโลโก้สถาบันขึ้นไปบันทึกเก็บบน Google Sheet (คลาวด์ Settings) เพื่อแชร์ให้ทุกเครื่องใช้งานร่วมกัน
+                await fetch(url, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({ action: 'saveLogo', logo: currentSelectedLogoDataUrl })
+                });
+                showStatus('บันทึกรูปภาพตราโลโก้ใหม่และซิงค์ขึ้น Google Sheets เรียบร้อยแล้ว ทุกเครื่องจะใช้งานรูปภาพนี้ร่วมกัน!', 'success');
+              } catch (err) {
+                console.log("Could not upload cloud logo:", err);
+                showStatus('บันทึกตราโลโก้ใหม่ลงในเครื่องนี้เรียบร้อยแล้ว (ไม่สามารถซิงค์ขึ้นคลาวด์ชั่วคราว)', 'info');
+              } finally {
+                btnSave.textContent = originalText;
+                btnSave.disabled = false;
+              }
+            } else {
+              showStatus('บันทึกรูปภาพตราโลโก้ใหม่ลงบนบราวเซอร์ของเครื่องนี้เรียบร้อยแล้ว (แอดมินสามารถผูก Google Sheet เพื่อแชร์รูปภาพกับเครื่องอื่นๆ)', 'success');
+            }
+            
+            loadLogo();
+            closeLogoModal();
+          } catch (e) {
+            showStatus('ไม่สามารถจัดเก็บรูปภาพขนาดใหญ่นี้ได้ กรุณาลองเลือกรูปภาพที่ขนาดไฟล์เล็กลง', 'error');
+          }
+        } else {
+          closeLogoModal();
+        }
+      });
+
+      document.getElementById('btnResetLogo').addEventListener('click', async function () {
+        try {
+          localStorage.removeItem('dusit_voucher_custom_logo');
+          
+          const url = getSavedScriptUrl();
+          if (url) {
+            try {
+              // ล้างรูปภาพตราโลโก้บน Google Sheet คลาวด์ร่วมด้วย
+              await fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'resetLogo' })
+              });
+            } catch (err) {
+              console.log("Could not reset cloud logo:", err);
+            }
+          }
+        } catch (e) {}
+        
+        const logoImg = document.getElementById('voucherLogoImg');
+        const fallbackLogoSvg = document.getElementById('fallbackLogoSvg');
+        logoImg.style.display = 'none';
+        fallbackLogoSvg.style.display = 'block';
+        
+        extractLogoFromSource();
+        closeLogoModal();
+        showStatus('รีเซ็ตกลับไปใช้งานตราโลโก้เริ่มต้นเรียบร้อยแล้ว', 'info');
+      });
+
+      // History Management
+      function saveToLocalHistory() {
+        const totals = recalculateTotals();
+        const items = [];
+        for (let i = 1; i <= ROW_COUNT; i++) {
+          const no = itemsTableBody.querySelector(`.item-no[data-row="${i}"]`).value.trim();
+          const desc = itemsTableBody.querySelector(`.item-desc[data-row="${i}"]`).value.trim();
+          const b = itemsTableBody.querySelector(`.item-baht[data-row="${i}"]`).value.trim();
+          const s = itemsTableBody.querySelector(`.item-satang[data-row="${i}"]`).value.trim();
+          items.push({ no, desc, baht: b, satang: s });
+        }
+
+        const paidMethodEl = document.querySelector('input[name="paidMethod"]:checked');
+        const conditionEl = document.querySelector('input[name="paymentCondition"]:checked');
+
+        const now = new Date();
+        const timestampStr = `${now.toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: '2-digit' })} ${now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })}`;
+
+        const entry = {
+          id: 'v_' + Date.now(),
+          timestamp: timestampStr,
+          voucherNo: document.getElementById('voucherNo').value.trim(),
+          preparedDate: document.getElementById('preparedDate').value.trim(),
+          project: document.getElementById('project').value.trim(),
+          paidTo: document.getElementById('paidTo').value.trim(),
+          paymentDate: document.getElementById('paymentDate').value.trim(),
+          paidMethod: paidMethodEl ? paidMethodEl.value : '',
+          accountName: document.getElementById('accountName').value.trim(),
+          bankName: document.getElementById('bankName').value.trim(),
+          accountNumber: document.getElementById('accountNumber').value.trim(),
+          paymentCondition: conditionEl ? conditionEl.value : '',
+          items: items,
+          totalAmountFormatted: totals.hasAnyValue
+            ? `${totals.baht.toLocaleString('en-US')}.${String(totals.satang).padStart(2, '0')}`
+            : '0.00',
+          totalWords: totalWordsInput.value.trim(),
+          explanation1: document.getElementById('explanation1').value.trim(),
+          explanation2: document.getElementById('explanation2').value.trim(),
+          explanation3: document.getElementById('explanation3').value.trim(),
+          sigPreparedName: document.getElementById('sigPreparedName').value.trim(),
+          sigPreparedDate: document.getElementById('sigPreparedDate').value.trim(),
+          sigCheckedName: document.getElementById('sigCheckedName').value.trim(),
+          sigCheckedDate: document.getElementById('sigCheckedDate').value.trim(),
+          sigApprovedName: document.getElementById('sigApprovedName').value.trim(),
+          sigApprovedDate: document.getElementById('sigApprovedDate').value.trim(),
+          sigReceivedName: document.getElementById('sigReceivedName').value.trim(),
+          sigReceivedDate: document.getElementById('sigReceivedDate').value.trim(),
+          sigPaidName: document.getElementById('sigPaidName').value.trim(),
+          sigPaidDate: document.getElementById('sigPaidDate').value.trim()
+        };
+
+        try {
+          let history = JSON.parse(localStorage.getItem('dusit_voucher_history') || '[]');
+          history.unshift(entry);
+          if (history.length > 100) history = history.slice(0, 100);
+          localStorage.setItem('dusit_voucher_history', JSON.stringify(history));
+        } catch (e) {
+          console.error("Failed to save history", e);
+        }
+      }
+
+      function loadFromHistoryEntry(entry) {
+        clearFormSilently();
+        
+        document.getElementById('voucherNo').value = entry.voucherNo || '';
+        document.getElementById('preparedDate').value = entry.preparedDate || '';
+        document.getElementById('project').value = entry.project || '';
+        document.getElementById('paidTo').value = entry.paidTo || '';
+        document.getElementById('paymentDate').value = entry.paymentDate || '';
+        
+        if (entry.paidMethod) {
+          const radio = document.querySelector(`input[name="paidMethod"][value="${entry.paidMethod}"]`);
+          if (radio) radio.checked = true;
+        }
+        
+        document.getElementById('accountName').value = entry.accountName || '';
+        document.getElementById('bankName').value = entry.bankName || '';
+        document.getElementById('accountNumber').value = entry.accountNumber || '';
+        
+        if (entry.paymentCondition) {
+          const radio = document.querySelector(`input[name="paymentCondition"][value="${entry.paymentCondition}"]`);
+          if (radio) radio.checked = true;
+        }
+
+        if (entry.items && entry.items.length) {
+          entry.items.forEach((item, index) => {
+            const i = index + 1;
+            const noEl = itemsTableBody.querySelector(`.item-no[data-row="${i}"]`);
+            const descEl = itemsTableBody.querySelector(`.item-desc[data-row="${i}"]`);
+            const bEl = itemsTableBody.querySelector(`.item-baht[data-row="${i}"]`);
+            const sEl = itemsTableBody.querySelector(`.item-satang[data-row="${i}"]`);
+            if (noEl) noEl.value = item.no || '';
+            if (descEl) descEl.value = item.desc || '';
+            if (bEl) bEl.value = item.baht || '';
+            if (sEl) sEl.value = item.satang || '';
+          });
+        }
+
+        recalculateTotals();
+        
+        if (entry.totalWords) {
+          totalWordsInput.value = entry.totalWords;
+          userEditedWordsManually = true;
+        }
+
+        document.getElementById('explanation1').value = entry.explanation1 || '';
+        document.getElementById('explanation2').value = entry.explanation2 || '';
+        document.getElementById('explanation3').value = entry.explanation3 || '';
+        
+        document.getElementById('sigPreparedName').value = entry.sigPreparedName || '';
+        document.getElementById('sigPreparedDate').value = entry.sigPreparedDate || '';
+        document.getElementById('sigCheckedName').value = entry.sigCheckedName || '';
+        document.getElementById('sigCheckedDate').value = entry.sigCheckedDate || '';
+        document.getElementById('sigApprovedName').value = entry.sigApprovedName || '';
+        document.getElementById('sigApprovedDate').value = entry.sigApprovedDate || '';
+        document.getElementById('sigReceivedName').value = entry.sigReceivedName || '';
+        document.getElementById('sigReceivedDate').value = entry.sigReceivedDate || '';
+        document.getElementById('sigPaidName').value = entry.sigPaidName || '';
+        document.getElementById('sigPaidDate').value = entry.sigPaidDate || '';
+
+        showStatus(`ดึงข้อมูลเลขที่ "${entry.voucherNo || '-'}" สำเร็จแล้ว`, 'success');
+      }
+
+      function renderHistoryTable() {
+        const historyModal = document.getElementById('historyModal');
+        const emptyState = document.getElementById('historyEmptyState');
+        const tableContainer = document.getElementById('historyTableContainer');
+        const tableBody = document.getElementById('historyTableBody');
+
+        let localHistory = [];
+        try {
+          localHistory = JSON.parse(localStorage.getItem('dusit_voucher_history') || '[]');
+        } catch (e) {}
+
+        let cloudHistory = [];
+        try {
+          cloudHistory = JSON.parse(localStorage.getItem('dusit_voucher_cloud_history') || '[]');
+        } catch (e) {}
+
+        // รวมประวัติจากทั้งเครื่องคอมพิวเตอร์นี้และจาก Google Sheets ดึงมารวมกันป้องกันข้อมูลตกหล่น
+        const combined = [];
+        const seenVouchers = new Set();
+
+        localHistory.forEach(item => {
+          combined.push(item);
+          if (item.voucherNo) seenVouchers.add(item.voucherNo);
+        });
+
+        cloudHistory.forEach(item => {
+          if (!item.voucherNo || !seenVouchers.has(item.voucherNo)) {
+            combined.push(item);
+          }
+        });
+
+        if (combined.length === 0) {
+          emptyState.style.display = 'block';
+          tableContainer.style.display = 'none';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+        tableContainer.style.display = 'block';
+        tableBody.innerHTML = '';
+
+        combined.forEach((entry, idx) => {
+          const tr = document.createElement('tr');
+          tr.style.borderBottom = '1px solid var(--border)';
+          
+          const labelText = entry.project || entry.paidTo || '(ไม่มีข้อมูลโครงการ)';
+          const paidToLabel = entry.paidTo ? `<div style="font-size:12.5px; color:var(--muted); margin-top:2px;">ผู้รับ: ${entry.paidTo}</div>` : '';
+          const isCloud = String(entry.id).startsWith('cloud_');
+          const sourceBadge = isCloud 
+            ? '<span style="background:#ecfdf5; border:1px solid #a7f3d0; color:#047857; font-size:11.5px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; display:inline-block; vertical-align:middle;">Google Sheet</span>'
+            : '<span style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; font-size:11.5px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; display:inline-block; vertical-align:middle;">เครื่องนี้</span>';
+
+          tr.innerHTML = `
+            <td style="padding: 12px 16px; color: var(--muted);">${entry.timestamp}</td>
+            <td style="padding: 12px 16px; font-weight: 600; white-space: nowrap;">${entry.voucherNo || '-'}${sourceBadge}</td>
+            <td style="padding: 12px 16px;">
+              <div style="font-weight: 500; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${labelText}">${labelText}</div>
+              ${paidToLabel}
+            </td>
+            <td style="padding: 12px 16px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums;">${entry.totalAmountFormatted}</td>
+            <td style="padding: 12px 16px; text-align: center; display: flex; justify-content: center; gap: 8px;">
+              <button type="button" class="btn btn-primary btn-load-entry" data-idx="${idx}" style="padding: 4px 8px; font-size: 12.5px; border-radius: 4px;">ดึงข้อมูล</button>
+              ${isCloud ? '' : `<button type="button" class="btn btn-secondary btn-del-entry" data-idx="${idx}" style="padding: 4px 8px; font-size: 12.5px; border-radius: 4px; color: #dc2626; border-color: #fee2e2;">ลบ</button>`}
+            </td>
+          `;
+          tableBody.appendChild(tr);
+        });
+
+        tableBody.querySelectorAll('.btn-load-entry').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const index = parseInt(this.getAttribute('data-idx'), 10);
+            loadFromHistoryEntry(combined[index]);
+            historyModal.classList.remove('open');
+          });
+        });
+
+        tableBody.querySelectorAll('.btn-del-entry').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const index = parseInt(this.getAttribute('data-idx'), 10);
+            if (confirm('คุณแน่ใจหรือไม่ว่าต้องการลบประวัติรายการนี้?')) {
+              const localIdx = localHistory.findIndex(item => item.id === combined[index].id);
+              if (localIdx >= 0) {
+                localHistory.splice(localIdx, 1);
+                try {
+                  localStorage.setItem('dusit_voucher_history', JSON.stringify(localHistory));
+                } catch (e) {}
+              }
+              renderHistoryTable();
+              showStatus('ลบรายการประวัติเรียบร้อยแล้ว', 'info');
+            }
+          });
+        });
+      }
+
+      const historyModal = document.getElementById('historyModal');
+      document.getElementById('btnHistory').addEventListener('click', function () {
+        renderHistoryTable();
+        historyModal.classList.add('open');
+      });
+      document.getElementById('btnCloseHistoryModal').addEventListener('click', () => historyModal.classList.remove('open'));
+      document.getElementById('btnCloseHistory').addEventListener('click', () => historyModal.classList.remove('open'));
+      
+      document.getElementById('btnClearAllHistory').addEventListener('click', function () {
+        if (confirm('คุณแน่ใจหรือไม่ว่าต้องการล้างประวัติการทำใบสำคัญจ่ายทั้งหมด? (ไม่สามารถย้อนกลับได้)')) {
+          try {
+            localStorage.removeItem('dusit_voucher_history');
+          } catch (e) {}
+          renderHistoryTable();
+          showStatus('ล้างประวัติการเบิกจ่ายทั้งหมดเรียบร้อยแล้ว', 'info');
+        }
+      });
+
+      // Admin Login Modal controls
+      const adminLoginModal = document.getElementById('adminLoginModal');
+      const adminPasscodeInput = document.getElementById('adminPasscodeInput');
+
+      document.getElementById('btnAdminToggle').addEventListener('click', function () {
+        if (isAdmin) {
+          // Log out
+          isAdmin = false;
+          setAdminState(false);
+          updateAdminView();
+          showStatus('ออกจากระบบแอดมินเรียบร้อยแล้ว (เปลี่ยนกลับเป็นมุมมองพนักงาน)', 'info');
+        } else {
+          // Open login modal
+          adminPasscodeInput.value = '';
+          adminLoginModal.classList.add('open');
+          adminPasscodeInput.focus();
+        }
+      });
+
+      function closeAdminLoginModal() {
+        adminLoginModal.classList.remove('open');
+        adminPasscodeInput.value = '';
+      }
+
+      document.getElementById('btnCloseAdminLoginModal').addEventListener('click', closeAdminLoginModal);
+      document.getElementById('btnCancelAdminLoginModal').addEventListener('click', closeAdminLoginModal);
+
+      async function handleAdminLogin() {
+        const password = adminPasscodeInput.value.trim();
+        if (password === '') {
+          swalAlert('กรุณากรอกรหัสผ่าน', '', 'warning');
+          return;
+        }
+
+        const url = getSavedScriptUrl();
+        if (url) {
+          const btnSubmit = document.getElementById('btnSubmitAdminLogin');
+          const originalText = btnSubmit.textContent;
+          btnSubmit.textContent = 'กำลังตรวจสอบ...';
+          btnSubmit.disabled = true;
+
+          try {
+            // ส่งไปตรวจสอบรหัสผ่านจริงที่ Google Apps Script
+            const response = await fetch(url, {
+              method: 'POST',
+              body: JSON.stringify({ action: 'verifyPasscode', passcode: password })
+            });
+            const textResult = await response.text();
+            let result = {};
+            try {
+              result = JSON.parse(textResult);
+            } catch(e) {}
+            
+            if (result && result.status === 'success' && result.authorized) {
+              isAdmin = true;
+              setAdminState(true);
+              updateAdminView();
+              closeAdminLoginModal();
+              showStatus('เข้าสู่ระบบแอดมินเรียบร้อยแล้ว! (ตรวจสอบรหัสผ่านผ่าน Google Apps Script สำเร็จ)', 'success');
+              return;
+            } else {
+              swalAlert('เข้าสู่ระบบไม่สำเร็จ', result.message || 'รหัสผ่านไม่ถูกต้อง กรุณากรอกใหม่อีกครั้ง', 'error');
+              adminPasscodeInput.value = '';
+              adminPasscodeInput.focus();
+              return;
+            }
+          } catch (err) {
+            console.log('Apps Script connection/CORS, fallback to local validation:', err);
+            // กรณีเครือข่ายขัดข้อง หรือยังไม่ได้ตั้งค่าสิทธิ์ให้เข้าถึงได้ทุกคน (Anyone)
+            // ยอมให้ใช้รหัสดีฟอลต์ 123456 เพื่อไม่ให้โดนล็อกภายนอก
+            if (password === '123456') {
+              isAdmin = true;
+              setAdminState(true);
+              updateAdminView();
+              closeAdminLoginModal();
+              showStatus('เข้าสู่ระบบแอดมินเรียบร้อยแล้ว! (รหัสเริ่มต้นผ่านระบบสำรองภายในตัวเครื่อง)', 'success');
+              return;
+            }
+          } finally {
+            btnSubmit.textContent = originalText;
+            btnSubmit.disabled = false;
+          }
+        }
+
+        // หากยังไม่ได้ใส่ URL หรือยังไม่ได้ตั้งค่า ให้เช็คกับรหัสเริ่มต้น 123456
+        if (password === '123456') {
+          isAdmin = true;
+          setAdminState(true);
+          updateAdminView();
+          closeAdminLoginModal();
+          showStatus('เข้าสู่ระบบแอดมินเรียบร้อยแล้ว! (รหัสผ่านเริ่มต้น)', 'success');
+        } else {
+          swalAlert('รหัสผ่านไม่ถูกต้อง', 'หากยังไม่มีการเชื่อมต่อ Google Sheets รหัสเริ่มต้นคือ 123456', 'error');
+          adminPasscodeInput.value = '';
+          adminPasscodeInput.focus();
+        }
+      }
+
+      document.getElementById('btnSubmitAdminLogin').addEventListener('click', handleAdminLogin);
+      adminPasscodeInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          handleAdminLogin();
+        }
+      });
+
+      // Initialize table on load
+      buildTableRows();
+      initDatePickers();
+      loadLogo();
+      
+      // Initialize admin mode view from session state
+      isAdmin = getAdminState();
+      updateAdminView();
+    })();
+  </script>
+</body>
+</html>
