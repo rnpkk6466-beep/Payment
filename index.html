@@ -1954,6 +1954,21 @@ function doPost(e) {
 
       // Gather form payload and send to Google Sheets
       document.getElementById('btnSaveSheet').addEventListener('click', async function () {
+        const projectVal = document.getElementById('project').value.trim();
+        const preparedDateVal = document.getElementById('preparedDate').value.trim();
+
+        if (!projectVal) {
+          swalAlert('กรุณากรอกข้อมูล', 'กรุณาระบุข้อมูล "โครงการ/งาน" ก่อนทำการบันทึกข้อมูล', 'warning');
+          document.getElementById('project').focus();
+          return;
+        }
+
+        if (!preparedDateVal) {
+          swalAlert('กรุณากรอกข้อมูล', 'กรุณาระบุข้อมูล "วันที่ทำใบสำคัญจ่าย" ก่อนทำการบันทึกข้อมูล', 'warning');
+          document.getElementById('preparedDate').focus();
+          return;
+        }
+
         const url = getSavedScriptUrl() || scriptUrlInput.value.trim();
         if (!url) {
           openSheetModal();
